@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>King of the Goals: Soccer Legend</title>
+<meta name="description" content="King of the Goals: Soccer Legend is a mobile soccer career game. Start as a trialist, sign your first contract and play season after season until you reach the Hall of Fame. Coming soon to iPhone.">
+<meta property="og:title" content="King of the Goals: Soccer Legend">
+<meta property="og:description" content="A whole football career in your pocket. Coming soon to iPhone.">
+<meta property="og:url" content="https://kingofthegoals.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kingofthegoals.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07140d;--deep:#0b1f14;--pitch:#14532d;--ink:#eef5ec;--mute:#a9bfae;--lime:#c6ff3d;--gold:#ffd84a;--line:rgba(238,245,236,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.02;margin:0;letter-spacing:.2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,20,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;text-decoration:none}
+.logo svg{flex:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+@media(max-width:640px){nav ul{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--lime);color:#0b1a07;font-weight:700;text-decoration:none;border:0}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 70% 0%,#173a25 0%,var(--bg) 60%);padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1}}
+.hero h1{font-size:clamp(52px,9vw,96px);color:var(--lime);text-transform:uppercase}
+.hero h1 small{display:block;font-size:.42em;color:var(--ink);text-transform:none;margin-top:6px}
+.hero p{font-size:18px;color:var(--mute);max-width:32em;margin:20px 0 26px}
+.badges{display:flex;flex-wrap:wrap;gap:12px}
+.store{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 12px;border:1.5px dashed rgba(238,245,236,.35);border-radius:12px;color:var(--ink);background:rgba(255,255,255,.03)}
+.store b{display:block;font-size:16px;line-height:1.1}
+.store small{display:block;font-size:12.5px;color:var(--gold);font-weight:600}
+.art svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* path */
+.path{background:var(--lime);color:#0b1a07;padding:40px 0}
+.path h2{font-size:clamp(30px,5vw,44px)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;list-style:none;padding:0}
+.steps li{background:#0b1a07;color:var(--ink);border-radius:14px;padding:16px;position:relative}
+.steps b{display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:24px;color:var(--lime);line-height:1.1;margin-bottom:6px}
+.steps span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
+
+/* features */
+section.sec{padding:64px 0}
+.sec h2{font-size:clamp(34px,5.5vw,52px);max-width:16em}
+.lead{color:var(--mute);font-size:17px;max-width:40em;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(min-width:901px){.grid .card:last-child{grid-column:span 2}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card svg{display:block;margin-bottom:14px}
+.card h3{font-size:27px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card.big{grid-column:span 2;background:linear-gradient(135deg,#123b22,#0b1f14);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:560px){.card.big{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
+.card.big h3{font-size:34px;color:var(--lime)}
+
+/* screenshots */
+.shots{background:var(--deep);border-block:1px solid var(--line)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 10px;scrollbar-width:thin}
+.phone{flex:0 0 auto;width:min(230px,62vw);aspect-ratio:9/19.5;border-radius:34px;border:8px solid #1d2a22;background:repeating-linear-gradient(135deg,#10301d 0 14px,#0e2a1a 14px 28px);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:8px;color:var(--mute)}
+.phone b{color:var(--ink);font-size:15px}
+.phone small{font-size:13px;color:var(--gold)}
+.railnav{display:flex;gap:10px;margin-top:8px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+
+/* cta */
+.cta{text-align:center;padding:72px 0;background:radial-gradient(70% 100% at 50% 100%,#1f6b3a 0%,var(--bg) 70%)}
+.cta h2{font-size:clamp(38px,7vw,64px)}
+.cta p{color:var(--mute);margin:12px auto 26px;max-width:34em}
+.cta .badges{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
+footer ul a{text-decoration:none}footer ul a:hover{color:var(--ink);text-decoration:underline}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#shot{animation:none!important}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l6 5 6-10 6 10 6-5-3 14H7z" fill="#c6ff3d"/><circle cx="16" cy="22" r="3.2" fill="#07140d"/></svg>King of the Goals</a>
+  <ul><li><a href="#career">Career</a></li><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li></ul>
+  <a class="btn" href="#get">Coming soon</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>King of the Goals<small>Soccer Legend</small></h1>
+    <p>Walk in as a trialist, sign your first contract and play season after season until your name hangs in the Hall of Fame. Every time the ball comes to you, the game pauses so you can line up the perfect pass or curl one into the top corner.</p>
+    <div class="badges" id="badges"></div>
+    <div class="note">Coming to iPhone first, Android after.</div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 640 520" role="img" aria-label="Night stadium: a player in a lime ring curls a dotted shot past the keeper into the top corner">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c09"/><stop offset="1" stop-color="#10261a"/></linearGradient>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3c"/><stop offset="1" stop-color="#0f4a24"/></linearGradient>
+        <pattern id="crowd" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#0c1712"/><circle cx="2.5" cy="3" r="1.6" fill="#2c4a7a"/><circle cx="7" cy="5.5" r="1.5" fill="#7a2c2c"/><circle cx="5" cy="1.5" r="1.1" fill="#c9c9b8" opacity=".55"/></pattern>
+        <radialGradient id="flood" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="640" height="520" fill="url(#sky)"/>
+      <rect y="40" width="640" height="150" fill="url(#crowd)" opacity=".9"/>
+      <rect width="640" height="260" fill="url(#flood)"/>
+      <g fill="#fff">
+        <circle cx="70" cy="30" r="5"/><circle cx="160" cy="24" r="5"/><circle cx="480" cy="24" r="5"/><circle cx="570" cy="30" r="5"/>
+      </g>
+      <!-- ad boards -->
+      <g font-family="Barlow Condensed,sans-serif" font-style="italic" font-weight="800" font-size="13" text-anchor="middle">
+        <rect y="190" width="640" height="20" fill="#0b1a12"/>
+        <rect x="0" y="190" width="128" height="20" fill="#c6ff3d"/><text x="64" y="205" fill="#0b1a07">KING OF THE GOALS</text>
+        <rect x="128" y="190" width="128" height="20" fill="#13233f"/><text x="192" y="205" fill="#fff">TOP CORNER</text>
+        <rect x="256" y="190" width="128" height="20" fill="#b3261e"/><text x="320" y="205" fill="#fff">STRIKE</text>
+        <rect x="384" y="190" width="128" height="20" fill="#f4f4f0"/><text x="448" y="205" fill="#111">CURL IT</text>
+        <rect x="512" y="190" width="128" height="20" fill="#13233f"/><text x="576" y="205" fill="#ffd84a">GOLDEN BOOT</text>
+      </g>
+      <!-- pitch -->
+      <path d="M0 210H640V520H0Z" fill="url(#grass)"/>
+      <g fill="#000" opacity=".09"><path d="M0 250H640V290H0Z"/><path d="M0 340H640V395H0Z"/><path d="M0 455H640V520H0Z"/></g>
+      <g stroke="#e9f2e6" stroke-width="2.5" fill="none" opacity=".8">
+        <path d="M150 226H490"/><path d="M200 226L180 268H460L440 226"/><path d="M60 226L10 330H630L580 226"/>
+        <path d="M240 330A80 26 0 0 0 400 330"/>
+      </g>
+      <!-- goal -->
+      <g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M232 226V140H408V226"/></g>
+      <g stroke="#fff" stroke-width="1" opacity=".35">
+        <path d="M232 152H408M232 166H408M232 180H408M232 194H408M232 208H408"/><path d="M250 140V226M270 140V226M290 140V226M310 140V226M330 140V226M350 140V226M370 140V226M390 140V226"/>
+      </g>
+      <!-- keeper -->
+      <g transform="translate(300 176)">
+        <rect x="-9" y="0" width="18" height="26" rx="5" fill="#ff8a1f"/><circle cx="0" cy="-7" r="7" fill="#c98b5f"/>
+        <path d="M-9 4L-24 -10M9 4L24 -10" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-5 26V44M5 26V44" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- shot path -->
+      <path id="shot" d="M430 440C520 360 470 220 396 158" stroke="#c6ff3d" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" style="animation:dash 1.2s linear infinite"/>
+      <circle cx="396" cy="158" r="13" fill="none" stroke="#ffd84a" stroke-width="3"/>
+      <circle cx="396" cy="158" r="4" fill="#ffd84a"/>
+      <!-- player -->
+      <ellipse cx="420" cy="470" rx="58" ry="17" fill="none" stroke="#c6ff3d" stroke-width="5"/>
+      <g transform="translate(410 380)">
+        <path d="M-6 58L-10 90M8 58L14 88" stroke="#f2f2f2" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-10 90h-6M14 88h8" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round"/>
+        <rect x="-16" y="40" width="32" height="22" rx="4" fill="#fff"/>
+        <rect x="-18" y="0" width="36" height="44" rx="9" fill="#1d4ed8"/>
+        <text x="0" y="31" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">9</text>
+        <path d="M-18 8L-30 34M18 8L32 30" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="0" cy="-12" r="12" fill="#a86f48"/><path d="M-12 -16a12 10 0 0 1 24 0z" fill="#2a1a10"/>
+      </g>
+      <circle cx="430" cy="462" r="9" fill="#fff" stroke="#222" stroke-width="1.5"/>
+      <!-- drag hint -->
+      <g transform="translate(520 430)" opacity=".95">
+        <path d="M-60 10C-30 30 0 20 20 -8" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".6"/>
+        <circle cx="20" cy="-8" r="14" fill="#fff" opacity=".18"/><circle cx="20" cy="-8" r="7" fill="#fff"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
+        <rect x="16" y="474" width="210" height="30" rx="15" fill="rgba(0,0,0,.55)"/>
+        <text x="32" y="494" fill="#c6ff3d">PAUSED</text><text x="98" y="494" fill="#fff">bend your drag to curl</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="path" id="career"><div class="wrap">
+  <h2>From trialist to legend</h2>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="sec" id="features"><div class="wrap">
+  <h2>A whole football career in your pocket</h2>
+  <p class="lead">One player, one career. Every choice, every goal and every trophy stays with you from your first trial to the day you hang up your boots.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec shots" id="screens"><div class="wrap">
+  <h2>See it in action</h2>
+  <p class="lead">Real screenshots from the game go here before launch.</p>
+  <div class="rail" id="rail" tabindex="0" aria-label="Screenshots"></div>
+  <div class="railnav"><button id="prev" aria-label="Previous screenshot">‹</button><button id="next" aria-label="Next screenshot">›</button></div>
+</div></section>
+
+<section class="cta" id="get"><div class="wrap">
+  <h2>Your trial starts soon</h2>
+  <p>King of the Goals is on its way to the App Store, with Google Play to follow.</p>
+  <div class="badges" id="badges2"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 King of the Goals</div>
+  <ul>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="mailto:support@kingofthegoals.com">Contact</a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const steps=[
+  ['Trial day','Eight graded tests in front of the scouts: passing, shooting, dribbling, headers, free kicks and more.'],
+  ['Contract','Your trial score decides your starting skill points and which clubs offer you a deal.'],
+  ['Seasons & cups','Play the league matchday by matchday and chase the cup, or the league and cup double.'],
+  ['World Cup','Earn call-ups at international breaks and play for your country on the biggest stage.'],
+  ['Hall of Fame','Retire with your trophies on record, then start again as your player’s son or daughter.']
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+
+const ic=(d)=>`<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#173a25"/>${d}</svg>`;
+const feats=[
+  ['Pause, aim, strike','Whenever the ball comes to you the game pauses. Drag and let go to pass or shoot, bend your drag to curl it, or switch to quick flick controls. A dotted line shows where it ends up.',ic('<path d="M10 29C18 29 26 22 29 11" stroke="#c6ff3d" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="29" cy="11" r="4" fill="#ffd84a"/>'),'big'],
+  ['Save and share your goals','Watch every goal again in a replay, save your favourites to Highlights and share the clip.',ic('<rect x="9" y="12" width="22" height="16" rx="3" fill="none" stroke="#c6ff3d" stroke-width="2.5"/><path d="M18 16l6 4-6 4z" fill="#c6ff3d"/>')],
+  ['Golden Boot and more','Finish as the league’s top scorer, win Player of the Month and climb the Golden Ball rankings.',ic('<path d="M12 12h9l1 9 7 3v4H12z" fill="#ffd84a"/>')],
+  ['Level up your player','Earn XP from matches, training, trophies and milestones. Every level gives skill points to spend on attributes.',ic('<path d="M10 28V20M17 28V15M24 28V18M31 28V10" stroke="#c6ff3d" stroke-width="4" stroke-linecap="round"/>')],
+  ['Play for your country','Impress the national coach with form and regular minutes, get called up, and take your shot at the World Cup.',ic('<circle cx="20" cy="20" r="10" fill="none" stroke="#c6ff3d" stroke-width="2.5"/><path d="M10 20h20M20 10c5 5 5 15 0 20M20 10c-5 5-5 15 0 20" stroke="#c6ff3d" stroke-width="2" fill="none"/>')],
+  ['Training and challenges','Sharpen your skills between matches, including a five-shot free-kick challenge.',ic('<circle cx="20" cy="20" r="9" fill="#fff"/><path d="M20 14l5 4-2 6h-6l-2-6z" fill="#173a25"/>')],
+  ['A legacy to pass on','When you retire, your career goes into the Hall of Fame and your child can start a new one with bonus skill points.',ic('<path d="M11 14l5 4 4-7 4 7 5-4-2 13H13z" fill="#ffd84a"/>')]
+];
+document.getElementById('grid').innerHTML=feats.map(f=>f[3]?`<div class="card big"><div>${f[2]}<h3>${f[0]}</h3><p>${f[1]}</p></div><div><svg viewBox="0 0 220 150" width="100%" aria-hidden="true"><rect width="220" height="150" rx="14" fill="#0f4a24"/><path d="M70 10V60H150V10" stroke="#fff" stroke-width="3" fill="none"/><path d="M60 135C150 120 170 60 140 25" stroke="#c6ff3d" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><circle cx="140" cy="25" r="5" fill="#ffd84a"/><circle cx="60" cy="135" r="6" fill="#fff"/><path d="M190 120c-20 10-50 8-70-6" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".6"/><circle cx="190" cy="120" r="6" fill="#fff"/></svg></div></div>`:`<div class="card">${f[2]}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const shots=['Trial day','In-match aiming','Goal replay','Season table','Hall of Fame'];
+const rail=document.getElementById('rail');
+rail.innerHTML=shots.map(s=>`<div class="phone"><b>${s}</b><small>Screenshot coming soon</small></div>`).join('');
+const go=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+const apple='<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path fill="#eef5ec" d="M19.6 14.9c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.2 1.5 12.2 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 3.9-1s2.4 1 4 1c1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1 0-3.2-1.2-3.2-4.9zM16.6 5.9c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.6.8-3.4 1.8-.8.9-1.5 2.3-1.3 3.7 1.3.1 2.7-.7 3.5-1.7z"/></svg>';
+const play='<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1l13 12L2 25z" fill="#34d399"/><path d="M2 1l17 9.5-4 2.5z" fill="#60a5fa"/><path d="M2 25l17-9.5-4-2.5z" fill="#f87171"/><path d="M19 10.5l3.5 2-3.5 2-4-1.5z" fill="#ffd84a"/></svg>';
+const b=`<div class="store" aria-label="App Store, coming soon">${apple}<div><small>Coming soon</small><b>App Store</b></div></div><div class="store" aria-label="Google Play, coming soon">${play}<div><small>Coming later</small><b>Google Play</b></div></div>`;
+document.getElementById('badges').innerHTML=b;
+document.getElementById('badges2').innerHTML=b;
+}
+</script>
+</body>
+</html>
