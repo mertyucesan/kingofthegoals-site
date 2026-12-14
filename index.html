@@ -11,14 +11,14 @@
 <meta property="og:description" content="A whole football career in your pocket. Coming soon to iPhone.">
 <meta property="og:url" content="https://kingofthegoals.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kingofthegoals.com/og-image.png">
+<meta property="og:image" content="https://kingofthegoals.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="King of the Goals: Soccer Legend. A player curls a shot into the top corner of a floodlit stadium.">
+<meta property="og:image:alt" content="King of the Goals: Soccer Legend. Two phones show real gameplay: a match paused on the striker’s ball and a GOAL! celebration.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="King of the Goals: Soccer Legend">
 <meta name="twitter:description" content="A whole football career in your pocket. Coming soon to iPhone.">
-<meta name="twitter:image" content="https://kingofthegoals.com/og-image.png">
+<meta name="twitter:image" content="https://kingofthegoals.com/og-image.jpg">
 <link rel="canonical" href="https://kingofthegoals.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -37,7 +37,8 @@ p{text-wrap:pretty}
 nav{position:sticky;top:0;z-index:5;background:rgba(7,20,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;text-decoration:none}
-.logo svg{flex:none}
+.logo{white-space:nowrap}.logo svg{flex:none}
+@media(max-width:380px){.logo{font-size:19px;gap:8px}nav .btn{padding:0 16px}}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
 nav ul a{text-decoration:none;transition:color .15s}nav ul a:hover{color:var(--ink)}
 @media(max-width:640px){nav ul{display:none}}
@@ -46,19 +47,49 @@ nav ul a{text-decoration:none;transition:color .15s}nav ul a:hover{color:var(--i
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* hero */
-.hero{background:radial-gradient(120% 80% at 70% 0%,#173a25 0%,var(--bg) 60%);padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-@media(max-width:860px){.hero{padding:28px 0 48px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero .art{order:-1}}
-.hero h1{font-size:clamp(52px,9vw,96px);color:var(--lime);text-transform:uppercase}
-.hero h1 small{display:block;font-size:.42em;color:var(--ink);text-transform:none;margin-top:6px}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:64px 0 88px;background:
+  radial-gradient(60% 55% at 74% 46%,rgba(198,255,61,.16) 0%,rgba(198,255,61,0) 70%),
+  radial-gradient(120% 70% at 50% -10%,#1b4a2c 0%,rgba(7,20,13,0) 60%),
+  linear-gradient(180deg,#050d09 0%,var(--bg) 55%,#0a2716 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  conic-gradient(from 152deg at 6% -8%,transparent 0deg,rgba(255,255,240,.10) 8deg,transparent 20deg),
+  conic-gradient(from 188deg at 94% -8%,transparent 0deg,rgba(255,255,240,.10) 10deg,transparent 22deg);
+  -webkit-mask:linear-gradient(#000 0%,transparent 85%);mask:linear-gradient(#000 0%,transparent 85%)}
+.hero .lights{position:absolute;top:18px;left:0;right:0;z-index:-1;height:10px;pointer-events:none;background:
+  radial-gradient(circle at 4% 50%,#fff 0 3px,rgba(255,255,230,.35) 4px,transparent 14px),
+  radial-gradient(circle at 12% 50%,#fff 0 3px,rgba(255,255,230,.35) 4px,transparent 14px),
+  radial-gradient(circle at 88% 50%,#fff 0 3px,rgba(255,255,230,.35) 4px,transparent 14px),
+  radial-gradient(circle at 96% 50%,#fff 0 3px,rgba(255,255,230,.35) 4px,transparent 14px);opacity:.8}
+.hero .pitch{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:100%;height:46%;pointer-events:none;opacity:.5}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero{padding:36px 0 56px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);background:rgba(198,255,61,.08);border:1px solid rgba(198,255,61,.25);border-radius:999px;padding:6px 12px;margin-bottom:18px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.hero h1{font-size:clamp(56px,9vw,108px);color:var(--lime);text-transform:uppercase;text-shadow:0 0 40px rgba(198,255,61,.25),0 4px 0 rgba(0,0,0,.35)}
+.hero h1 small{display:block;font-size:.42em;color:var(--ink);text-transform:none;margin-top:6px;text-shadow:none}
 .hero p{font-size:18px;line-height:1.6;color:var(--mute);max-width:32em;margin:20px 0 28px}
 @media(max-width:560px){.hero p{font-size:17px}}
 .badges{display:flex;flex-wrap:wrap;gap:12px}
-.store{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 12px;border:1.5px dashed rgba(238,245,236,.35);border-radius:12px;color:var(--ink);background:rgba(255,255,255,.03)}
+.store{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 12px;border:1.5px dashed rgba(238,245,236,.35);border-radius:12px;color:var(--ink);background:rgba(7,20,13,.6);backdrop-filter:blur(6px)}
 .store b{display:block;font-size:16px;line-height:1.1}
 .store small{display:block;font-size:12.5px;color:var(--gold);font-weight:600}
-.art svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* hero phones */
+.stage{position:relative;height:clamp(440px,48vw,600px);--w:clamp(210px,22vw,280px)}
+.stage::before{content:"";position:absolute;left:50%;bottom:2%;width:90%;height:16%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(198,255,61,.35),transparent);filter:blur(6px)}
+.hp{position:absolute;top:50%;left:50%;width:var(--w);margin:0;aspect-ratio:600/1298;border-radius:calc(var(--w)*.15);padding:calc(var(--w)*.035);background:linear-gradient(145deg,#3a4a40,#121a15 40%,#0a0f0c);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 80px rgba(0,0,0,.6)}
+.hp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--w)*.12);background:#05070d}
+.hp.back{transform:translate(-100%,-50%) rotate(-9deg) scale(.86);filter:brightness(.7) saturate(.9);z-index:1}
+.hp.front{transform:translate(-30%,-48%) rotate(5deg);z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 0 60px rgba(198,255,61,.22),0 50px 90px rgba(0,0,0,.65)}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(7,20,13,.82);border:1px solid rgba(198,255,61,.3);backdrop-filter:blur(8px);font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.chip b{color:var(--lime);letter-spacing:.06em}
+.chip.c1{left:2%;top:8%}
+.chip.c2{right:0;bottom:12%}
+.chip.c1 b{color:var(--gold)}
+@media(max-width:860px){.stage{height:clamp(380px,100vw,520px);--w:clamp(180px,46vw,250px)}.hp.back{transform:translate(-92%,-50%) rotate(-9deg) scale(.86)}.hp.front{transform:translate(-36%,-48%) rotate(5deg)}.chip.c1{left:0;top:4%}.chip.c2{right:0;bottom:6%}}
+@media(max-width:400px){.chip{font-size:12.5px;padding:8px 12px}}
+@media(prefers-reduced-motion:no-preference){.hp.front{animation:float 6s ease-in-out infinite}@keyframes float{50%{translate:0 -8px}}}
 
 /* path */
 .path{background:var(--lime);color:#0b1a07;padding:48px 0}
@@ -112,8 +143,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
 footer ul a{text-decoration:none}footer ul a:hover,footer ul a[aria-current]{color:var(--ink)}footer ul a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#shot{animation:none!important}.btn,.card,.railnav button{transition:none}.btn:hover{transform:none}}
-@keyframes dash{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.railnav button{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -124,80 +154,22 @@ footer ul a{text-decoration:none}footer ul a:hover,footer ul a[aria-current]{col
   <a class="btn" href="#get">Coming soon</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top">
+  <div class="lights" aria-hidden="true"></div>
+  <svg class="pitch" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e9f2e6" stroke-opacity=".14" stroke-width="2"><path d="M-100 300L240 40H960L1300 300"/><path d="M180 300L380 120H820L1020 300"/><path d="M0 40H1200"/><path d="M500 300A100 34 0 0 1 700 300"/></g></svg>
+  <div class="wrap">
   <div>
+    <div class="kicker"><i></i>Mobile soccer career game</div>
     <h1>King of the Goals<small>Soccer Legend</small></h1>
     <p>Walk in as a trialist, sign your first contract and play season after season until your name hangs in the Hall of Fame. Every time the ball comes to you, the game pauses so you can line up the perfect pass or curl one into the top corner.</p>
     <div class="badges" id="badges"></div>
     <div class="note">Coming to iPhone first, Android after.</div>
   </div>
-  <div class="art">
-    <svg viewBox="0 0 640 520" role="img" aria-label="Night stadium: a player in a lime ring curls a dotted shot past the keeper into the top corner">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050c09"/><stop offset="1" stop-color="#10261a"/></linearGradient>
-        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a3c"/><stop offset="1" stop-color="#0f4a24"/></linearGradient>
-        <pattern id="crowd" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#0c1712"/><circle cx="2.5" cy="3" r="1.6" fill="#2c4a7a"/><circle cx="7" cy="5.5" r="1.5" fill="#7a2c2c"/><circle cx="5" cy="1.5" r="1.1" fill="#c9c9b8" opacity=".55"/></pattern>
-        <radialGradient id="flood" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="640" height="520" fill="url(#sky)"/>
-      <rect y="40" width="640" height="150" fill="url(#crowd)" opacity=".9"/>
-      <rect width="640" height="260" fill="url(#flood)"/>
-      <g fill="#fff">
-        <circle cx="70" cy="30" r="5"/><circle cx="160" cy="24" r="5"/><circle cx="480" cy="24" r="5"/><circle cx="570" cy="30" r="5"/>
-      </g>
-      <!-- ad boards -->
-      <g font-family="Barlow Condensed,sans-serif" font-style="italic" font-weight="800" font-size="13" text-anchor="middle">
-        <rect y="190" width="640" height="20" fill="#0b1a12"/>
-        <rect x="0" y="190" width="128" height="20" fill="#c6ff3d"/><text x="64" y="205" fill="#0b1a07">KING OF THE GOALS</text>
-        <rect x="128" y="190" width="128" height="20" fill="#13233f"/><text x="192" y="205" fill="#fff">TOP CORNER</text>
-        <rect x="256" y="190" width="128" height="20" fill="#b3261e"/><text x="320" y="205" fill="#fff">STRIKE</text>
-        <rect x="384" y="190" width="128" height="20" fill="#f4f4f0"/><text x="448" y="205" fill="#111">CURL IT</text>
-        <rect x="512" y="190" width="128" height="20" fill="#13233f"/><text x="576" y="205" fill="#ffd84a">GOLDEN BOOT</text>
-      </g>
-      <!-- pitch -->
-      <path d="M0 210H640V520H0Z" fill="url(#grass)"/>
-      <g fill="#000" opacity=".09"><path d="M0 250H640V290H0Z"/><path d="M0 340H640V395H0Z"/><path d="M0 455H640V520H0Z"/></g>
-      <g stroke="#e9f2e6" stroke-width="2.5" fill="none" opacity=".8">
-        <path d="M150 226H490"/><path d="M200 226L180 268H460L440 226"/><path d="M60 226L10 330H630L580 226"/>
-        <path d="M240 330A80 26 0 0 0 400 330"/>
-      </g>
-      <!-- goal -->
-      <g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M232 226V140H408V226"/></g>
-      <g stroke="#fff" stroke-width="1" opacity=".35">
-        <path d="M232 152H408M232 166H408M232 180H408M232 194H408M232 208H408"/><path d="M250 140V226M270 140V226M290 140V226M310 140V226M330 140V226M350 140V226M370 140V226M390 140V226"/>
-      </g>
-      <!-- keeper -->
-      <g transform="translate(300 176)">
-        <rect x="-9" y="0" width="18" height="26" rx="5" fill="#ff8a1f"/><circle cx="0" cy="-7" r="7" fill="#c98b5f"/>
-        <path d="M-9 4L-24 -10M9 4L24 -10" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round"/>
-        <path d="M-5 26V44M5 26V44" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/>
-      </g>
-      <!-- shot path -->
-      <path id="shot" d="M430 440C520 360 470 220 396 158" stroke="#c6ff3d" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" style="animation:dash 1.2s linear infinite"/>
-      <circle cx="396" cy="158" r="13" fill="none" stroke="#ffd84a" stroke-width="3"/>
-      <circle cx="396" cy="158" r="4" fill="#ffd84a"/>
-      <!-- player -->
-      <ellipse cx="420" cy="470" rx="58" ry="17" fill="none" stroke="#c6ff3d" stroke-width="5"/>
-      <g transform="translate(410 380)">
-        <path d="M-6 58L-10 90M8 58L14 88" stroke="#f2f2f2" stroke-width="10" stroke-linecap="round"/>
-        <path d="M-10 90h-6M14 88h8" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round"/>
-        <rect x="-16" y="40" width="32" height="22" rx="4" fill="#fff"/>
-        <rect x="-18" y="0" width="36" height="44" rx="9" fill="#1d4ed8"/>
-        <text x="0" y="31" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">9</text>
-        <path d="M-18 8L-30 34M18 8L32 30" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
-        <circle cx="0" cy="-12" r="12" fill="#a86f48"/><path d="M-12 -16a12 10 0 0 1 24 0z" fill="#2a1a10"/>
-      </g>
-      <circle cx="430" cy="462" r="9" fill="#fff" stroke="#222" stroke-width="1.5"/>
-      <!-- drag hint -->
-      <g transform="translate(520 430)" opacity=".95">
-        <path d="M-60 10C-30 30 0 20 20 -8" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".6"/>
-        <circle cx="20" cy="-8" r="14" fill="#fff" opacity=".18"/><circle cx="20" cy="-8" r="7" fill="#fff"/>
-      </g>
-      <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-        <rect x="16" y="474" width="210" height="30" rx="15" fill="rgba(0,0,0,.55)"/>
-        <text x="32" y="494" fill="#c6ff3d">PAUSED</text><text x="98" y="494" fill="#fff">bend your drag to curl</text>
-      </g>
-    </svg>
+  <div class="stage">
+    <figure class="hp back"><img src="screens/goal.webp" width="600" height="1298" decoding="async" alt="A big GOAL! banner over the floodlit stadium as ALEX scores for King FC."></figure>
+    <figure class="hp front"><img src="screens/aiming.webp" width="600" height="1298" fetchpriority="high" decoding="async" alt="A match paused on the striker’s ball, with dotted passing lanes to teammates and a 24% tackle risk warning."></figure>
+    <div class="chip c2" aria-hidden="true"><b>PAUSED</b>Drag to pass or shoot</div>
+    <div class="chip c1" aria-hidden="true"><b>GOAL!</b>King FC 1 · Northgate Rovers 0</div>
   </div>
 </div></header>
 
