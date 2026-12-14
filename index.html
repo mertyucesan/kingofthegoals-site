@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>King of the Goals: Soccer Legend</title>
 <meta name="description" content="King of the Goals: Soccer Legend is a mobile soccer career game. Start as a trialist, sign your first contract and play season after season until you reach the Hall of Fame. Coming soon to iPhone.">
+<meta name="theme-color" content="#07140d">
+<meta property="og:site_name" content="King of the Goals">
 <meta property="og:title" content="King of the Goals: Soccer Legend">
 <meta property="og:description" content="A whole football career in your pocket. Coming soon to iPhone.">
 <meta property="og:url" content="https://kingofthegoals.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kingofthegoals.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="King of the Goals: Soccer Legend. A player curls a shot into the top corner of a floodlit stadium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="King of the Goals: Soccer Legend">
+<meta name="twitter:description" content="A whole football career in your pocket. Coming soon to iPhone.">
+<meta name="twitter:image" content="https://kingofthegoals.com/og-image.png">
 <link rel="canonical" href="https://kingofthegoals.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,25 +31,28 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.02;margin:0;letter-spacing:.2px}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.02;margin:0;letter-spacing:.2px;text-wrap:balance}
+p{text-wrap:pretty}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;z-index:5;background:rgba(7,20,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;text-decoration:none}
 .logo svg{flex:none}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mute)}
-nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+nav ul a{text-decoration:none;transition:color .15s}nav ul a:hover{color:var(--ink)}
 @media(max-width:640px){nav ul{display:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--lime);color:#0b1a07;font-weight:700;text-decoration:none;border:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--lime);color:#0b1a07;font-weight:700;text-decoration:none;border:0;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(198,255,61,.25)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* hero */
-.hero{background:radial-gradient(120% 80% at 70% 0%,#173a25 0%,var(--bg) 60%);padding:48px 0 56px}
+.hero{background:radial-gradient(120% 80% at 70% 0%,#173a25 0%,var(--bg) 60%);padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1}}
+@media(max-width:860px){.hero{padding:28px 0 48px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero .art{order:-1}}
 .hero h1{font-size:clamp(52px,9vw,96px);color:var(--lime);text-transform:uppercase}
 .hero h1 small{display:block;font-size:.42em;color:var(--ink);text-transform:none;margin-top:6px}
-.hero p{font-size:18px;color:var(--mute);max-width:32em;margin:20px 0 26px}
+.hero p{font-size:18px;line-height:1.6;color:var(--mute);max-width:32em;margin:20px 0 28px}
+@media(max-width:560px){.hero p{font-size:17px}}
 .badges{display:flex;flex-wrap:wrap;gap:12px}
 .store{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 12px;border:1.5px dashed rgba(238,245,236,.35);border-radius:12px;color:var(--ink);background:rgba(255,255,255,.03)}
 .store b{display:block;font-size:16px;line-height:1.1}
@@ -47,23 +61,27 @@ nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 
 /* path */
-.path{background:var(--lime);color:#0b1a07;padding:40px 0}
+.path{background:var(--lime);color:#0b1a07;padding:48px 0}
 .path h2{font-size:clamp(30px,5vw,44px)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;list-style:none;padding:0}
-.steps li{background:#0b1a07;color:var(--ink);border-radius:14px;padding:16px;position:relative}
+.steps li{background:#0b1a07;color:var(--ink);border-radius:14px;padding:18px;position:relative;counter-increment:step}
+.steps{counter-reset:step}
+.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;top:14px;right:16px;font:600 12px Inter,sans-serif;color:var(--mute);opacity:.7}
 .steps b{display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:24px;color:var(--lime);line-height:1.1;margin-bottom:6px}
 .steps span{font-size:14px;color:var(--mute)}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
 
 /* features */
-section.sec{padding:64px 0}
+section.sec{padding:80px 0}
+@media(max-width:560px){section.sec{padding:56px 0}}
 .sec h2{font-size:clamp(34px,5.5vw,52px);max-width:16em}
 .lead{color:var(--mute);font-size:17px;max-width:40em;margin:14px 0 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 @media(min-width:901px){.grid .card:last-child{grid-column:span 2}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .2s}
+.card:hover{border-color:rgba(198,255,61,.35)}
 .card svg{display:block;margin-bottom:14px}
 .card h3{font-size:27px;margin-bottom:8px}
 .card p{margin:0;color:var(--mute);font-size:15.5px}
@@ -78,10 +96,12 @@ section.sec{padding:64px 0}
 .phone b{color:var(--ink);font-size:15px}
 .phone small{font-size:13px;color:var(--gold)}
 .railnav{display:flex;gap:10px;margin-top:8px}
-.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .15s,color .15s}
+.railnav button:hover{border-color:var(--lime);color:var(--lime)}
+.railnav button:focus-visible,.rail:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* cta */
-.cta{text-align:center;padding:72px 0;background:radial-gradient(70% 100% at 50% 100%,#1f6b3a 0%,var(--bg) 70%)}
+.cta{text-align:center;padding:88px 0;background:radial-gradient(70% 100% at 50% 100%,#1f6b3a 0%,var(--bg) 70%)}
 .cta h2{font-size:clamp(38px,7vw,64px)}
 .cta p{color:var(--mute);margin:12px auto 26px;max-width:34em}
 .cta .badges{justify-content:center}
@@ -89,16 +109,16 @@ section.sec{padding:64px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none;margin:0;padding:0}
-footer ul a{text-decoration:none}footer ul a:hover{color:var(--ink);text-decoration:underline}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#shot{animation:none!important}}
+footer ul a{text-decoration:none}footer ul a:hover,footer ul a[aria-current]{color:var(--ink)}footer ul a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#shot{animation:none!important}.btn,.card,.railnav button{transition:none}.btn:hover{transform:none}}
 @keyframes dash{to{stroke-dashoffset:-40}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
+<nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l6 5 6-10 6 10 6-5-3 14H7z" fill="#c6ff3d"/><circle cx="16" cy="22" r="3.2" fill="#07140d"/></svg>King of the Goals</a>
-  <ul><li><a href="#career">Career</a></li><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li></ul>
+  <ul><li><a href="#career">Career</a></li><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="support.html">Support</a></li></ul>
   <a class="btn" href="#get">Coming soon</a>
 </div></nav>
 
@@ -206,6 +226,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--ink);text-decorat
 <footer><div class="wrap">
   <div>© 2026 King of the Goals</div>
   <ul>
+    <li><a href="./" aria-current="page">Home</a></li>
     <li><a href="privacy.html">Privacy policy</a></li>
     <li><a href="support.html">Support</a></li>
     <li><a href="mailto:support@kingofthegoals.com">Contact</a></li>
